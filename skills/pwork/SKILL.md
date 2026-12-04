@@ -77,7 +77,7 @@ pwsh -NoProfile -File "<pwork 스킬 디렉터리>/scripts/run-reviewers.ps1" -S
 ## 실행 환경과 대기
 
 - 선택한 리뷰어의 CLI와 인증, Git, PowerShell 7.2 이상이 필요하다. 스크립트는 이 패키지의 리뷰 스킬 파일을 직접 지정해 새 세션을 실행한다.
-- 선택 옵션: `-CodexModel`(기본 `~/.codex/config.toml`의 `model`), `-ClaudeModel`(기본 `opus`), `-CodexSandbox`(기본 `read-only`), `-TimeoutMinutes`(기본 60).
+- 선택 옵션: `-CodexModel`(기본 `gpt-6.2-sol`), `-ClaudeModel`(기본 `opus`), `-CodexEffort`(기본 `xhigh`), `-ClaudeEffort`(기본 `high`), `-CodexSandbox`(기본 `read-only`), `-TimeoutMinutes`(기본 60).
 - Windows의 codex 샌드박스는 Microsoft Store판 pwsh를 실행하지 못한다. 스크립트는 Store판이 아닌 pwsh(PATH 또는 Codex 앱 번들)를 codex의 PATH 맨 앞에 둔다. 찾지 못하면 경고를 출력하며, codex 리뷰어는 셸 명령을 실행하지 못한다.
 - `danger-full-access`는 Claude Code auto 모드 분류기가 실행을 막을 수 있으므로 사용자가 요청할 때만 쓴다.
 - 리뷰어 하나가 수십 분 걸릴 수 있다. Claude Code에서는 백그라운드로 실행하고 완료 알림을 기다린다. 폴링하지 않는다. 백그라운드 완료 알림이 없는 에이전트는 타임아웃을 `-TimeoutMinutes`보다 길게 잡고 블로킹으로 실행한다.

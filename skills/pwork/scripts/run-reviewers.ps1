@@ -4,8 +4,10 @@ param(
     [Parameter(Mandatory)][string]$OutDir,
     [Parameter(Mandatory)][string]$BriefFile,
     [string]$Repo = (Get-Location).Path,
-    [string]$CodexModel,
+    [string]$CodexModel = 'gpt-6.2-sol',
     [string]$ClaudeModel = 'opus',
+    [string]$CodexEffort = 'xhigh',
+    [string]$ClaudeEffort = 'high',
     [ValidateSet('read-only', 'workspace-write', 'danger-full-access')][string]$CodexSandbox = 'read-only',
     [int]$TimeoutMinutes = 60,
     [ValidatePattern('^[0-9a-fA-F]{40,64}\.\.[0-9a-fA-F]{40,64}$')][string]$CommitRange,
@@ -129,7 +131,7 @@ if ($IsWindows -and $codexCount -gt 0) {
     else { Write-Warning 'No pwsh outside WindowsApps found; codex reviewers cannot run shell commands.' }
 }
 
-$codexModelArgs = @(if ($CodexModel) { '-m', $CodexModel })
+$codexArgs = @('-m', $CodexModel, '-c', "model_reasoning_effort=$CodexEffort")
 $skills = @(
     @{ Key = 'c'; Name = $(if ($Job) { 'job' } elseif ($CommitRange) { 'ccreview' } else { 'creview' }) },
     @{ Key = 's'; Name = $(if ($CommitRange) { 'ssreview' } else { 'sreview' }) },
@@ -139,12 +141,12 @@ foreach ($skill in $skills) {
     $pair = $counts[$skill.Key]
     for ($i = 1; $i -le $pair[0]; $i++) {
         $name = "codex-$($skill.Name)-$i"
-        Add-Reviewer $name 'codex' (@('exec', '-C', $Repo) + $codexModelArgs + @('-s', $CodexSandbox,
+        Add-Reviewer $name 'codex' (@('exec', '-C', $Repo) + $codexArgs + @('-s', $CodexSandbox,
                 '--ephemeral', '--color', 'never', '-o', (Join-Path $OutDir "$name.md"), (Get-ReviewerPrompt $skill.Name)))
     }
     for ($i = 1; $i -le $pair[1]; $i++) {
         Add-Reviewer "claude-$($skill.Name)-$i" 'claude' (@('-p', (Get-ReviewerPrompt $skill.Name),
-            '--model', $ClaudeModel, '--output-format', 'json', '--no-session-persistence',
+            '--model', $ClaudeModel, '--effort', $ClaudeEffort, '--output-format', 'json', '--no-session-persistence',
             '--add-dir', $skillsRoot, '--add-dir', (Split-Path -Parent $BriefFile)) + $sourceDirArgs +
             @('--disallowedTools', 'Edit', 'Write', 'NotebookEdit'))
     }

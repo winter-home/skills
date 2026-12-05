@@ -2,7 +2,7 @@
 name: pwork
 description: "미커밋 변경을 새 세션의 codex·claude 리뷰어(creview·sreview·areview)로 한 번 병렬 리뷰하고, 지적이 있으면 vreview 절차로 검증한 보고서를 출력한다. 코드는 수정하지 않는다."
 disable-model-invocation: true
-argument-hint: "[리뷰어 구성 (예: c11s01a11, 기본 c20)] [리뷰 참고 사항 (선택)]"
+argument-hint: "[리뷰어 구성 (예: c11s01a11, 기본 c11s01)] [리뷰 참고 사항 (선택)]"
 allowed-tools: Read Grep Glob Write Bash(git *) Bash(pwsh -NoProfile -File *run-reviewers.ps1*) PowerShell(git *) PowerShell(pwsh -NoProfile -File *run-reviewers.ps1*)
 ---
 
@@ -22,7 +22,7 @@ staged·unstaged tracked 변경을 새 세션 리뷰어들이 병렬로 한 번 
 
 - 그룹은 소문자이며 순서는 자유다. 생략한 그룹은 `00`이다. 중복 그룹·범위를 벗어난 숫자·합계 0은 실행 전에 오류로 종료한다.
 - 기존 숫자 세 자리도 지원한다. 순서는 Codex 코드·Claude 코드·Claude 간결성 리뷰 수다. 예: `110` = `c11`, `111` = `c11s01`.
-- 구성이 없으면 `c20`(기존 `200`과 동일). 숫자만인 토큰이나 그룹 문자 뒤 숫자로 시작하는 잘못된 구성은 참고 사항으로 넘기지 않고 오류로 종료한다.
+- 구성이 없으면 `c11s01`이다. 숫자만인 토큰이나 그룹 문자 뒤 숫자로 시작하는 잘못된 구성은 참고 사항으로 넘기지 않고 오류로 종료한다.
 - 나머지 인자는 리뷰 참고 사항이다.
 - 리뷰어는 모두 서로 다른 새 세션이다.
 - 실행 전에 해석한 구성을 짧게 알린다. 예: `코드 C1/L1 · 간결 C0/L1 · 설계 C1/L1`.

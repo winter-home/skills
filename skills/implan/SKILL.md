@@ -2,7 +2,7 @@
 name: implan
 description: "플랜 전체 또는 지정한 단계의 미완료 작업을 구현·검증하고, 단계마다 lwork 루프·커밋을 수행한다. 실패한 단계는 lwork 복구로 세부 단계로 나눠 다시 구현한다."
 disable-model-invocation: true
-argument-hint: "[지라 티켓 번호] <플랜 파일> [lwork 리뷰어 구성 (예: c11s01a11, 기본 c20) [실행 단계 (예: 3단계)]]"
+argument-hint: "[지라 티켓 번호] <플랜 파일> [lwork 리뷰어 구성 (예: c11s01a11, 기본 c11s01) [실행 단계 (예: 3단계)]]"
 allowed-tools: Read Grep Glob Edit Write Bash(git *) Bash(pwsh -NoProfile -File *run-reviewers.ps1*) PowerShell(git *) PowerShell(pwsh -NoProfile -File *run-reviewers.ps1*)
 ---
 

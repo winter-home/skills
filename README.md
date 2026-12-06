@@ -27,6 +27,7 @@ skills/                           두 도구가 사용하는 스킬 원본
 | `ppwork` | 지정한 커밋·범위의 병렬 리뷰·검증·보고 |
 | `lwork` | 리뷰·수정 반복과 실패 복구, 단독 실행 성공 시 커밋 |
 | `mkplan` | 적절한 작업 단위로 단계를 나눠 구현 플랜 생성 |
+| `rplan` | 구현 전 플랜 파일 병렬 검토·검증 |
 | `implan` | 플랜 단계별 구현·검증·리뷰·커밋 |
 | `commit` | 프로젝트 메시지 규칙에 따른 커밋 |
 | `prompt-master` | AI 도구용 프롬프트 작성·개선 |
@@ -53,6 +54,8 @@ claude plugin install wt@winter-home-skills
 `/wt:pjob 21 로그인 기능에 문제 없는지 확인해봐`는 Codex 2명·Claude 1명에게 같은 요청을 보내 결과를 검증한다. 미커밋 변경에 한정하지 않으며 파일은 수정하지 않는다.
 
 `/wt:mkplan 로그인 기능 구현`은 프로젝트 루트의 `plans/`에 `202610311005_로그인-기능-구현.md` 같은 플랜을 생성한다. 단계별 체크리스트·완료 조건과 진행 중 갱신 규칙을 포함하며 구현은 시작하지 않는다.
+
+`/wt:rplan plans/plan.md 11`은 구현 전에 플랜을 Codex 1명·Claude 1명에게 검토시키고 결과를 검증해 권장안을 보고한다. gitignore된 플랜도 대상이며 플랜은 수정하지 않는다.
 
 커밋된 변경은 `/wt:ccreview HEAD`, `/wt:aareview HEAD~3..HEAD`, `/wt:ssreview HEAD~3..HEAD`, `/wt:ppwork main...HEAD 110`처럼 범위를 먼저 지정한다.
 

@@ -20,7 +20,7 @@ allowed-tools: Read Grep Glob Edit Write Bash(git *) Bash(pwsh -NoProfile -File 
 ## 준비
 
 1. 플랜 파일 외의 tracked 변경이 없어야 시작한다. 단계 경계를 커밋으로 나누므로 시작 전 변경이 섞이면 안 된다. 그 변경이 이번 대화에서 직접 만든 것이면 먼저 커밋할지 묻고, 커밋하기로 하면 그 변경만 `../commit/SKILL.md`로 커밋한다(지라 번호가 있으면 넘긴다). 그 뒤에도 남아 있으면 종료한다.
-2. 실행 디렉터리를 만든다: `tmp/implan/<yyyyMMdd-HHmmss>`. 단계 기록(`progress.md`)에 플랜 경로(저장소 루트 기준 상대 경로, `/` 구분)와 지라 번호(없으면 없음)를 기록한다.
+2. 실행 디렉터리를 만든다: `tmp/implan/<yyyyMMdd-HHmmss>`. 단계 기록(`progress.md`)에 플랜 경로(저장소 루트 기준 상대 경로, `/` 구분)와 지라 번호(없으면 없음)를 기록한다. 실행 중 사용자에게 묻지 않고 정한 결정(보류 판단, 해석이 갈리는 요구사항의 해석 등)은 `결정 — 이유 — 틀렸을 때 비용` 형식으로 이 파일에 기록한다.
 
 ## 단계 정리
 
@@ -78,5 +78,6 @@ allowed-tools: Read Grep Glob Edit Write Bash(git *) Bash(pwsh -NoProfile -File 
 - 나눈 단계와 그 이유(복구의 세부 단계 포함)
 - 복구 patch 경로
 - 단계별 미적용 권고(플랜에는 기록하지 않는다)
+- 사용자에게 묻지 않고 정한 결정(「준비」 2의 형식)
 - 수행하지 않은 검증과 기존 실패
 - 실행 디렉터리 경로

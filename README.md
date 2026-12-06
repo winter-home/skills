@@ -29,6 +29,7 @@ skills/                           두 도구가 사용하는 스킬 원본
 | `mkplan` | 적절한 작업 단위로 단계를 나눠 구현 플랜 생성 |
 | `rplan` | 구현 전 플랜 파일 병렬 검토·검증 |
 | `implan` | 플랜 단계별 구현·검증·리뷰·커밋 |
+| `retro` | 실행 기록의 반복 지적을 재발 방지 후보로 정리 |
 | `commit` | 프로젝트 메시지 규칙에 따른 커밋 |
 | `prompt-master` | AI 도구용 프롬프트 작성·개선 |
 | `skcheck` | 스킬 문서·호출 설정·목록·플러그인 등록 정보의 정합성 리뷰 |
@@ -62,6 +63,8 @@ claude plugin install wt@winter-home-skills
 `/wt:implan plans/plan.md 110 3단계`는 3단계만 구현·검증·리뷰·커밋한다. 단계 인자를 생략하면 첫 미완료 단계부터 끝까지 실행한다. 어느 경우든 플랜에 보류를 뺀 미완료 작업이 남지 않으면 「전체 검증」(요구사항 대조 포함)을 수행한다.
 
 지라 번호는 `/wt:lwork JIRA-1234 c11`, `/wt:implan JIRA-1234 plans/plan.md c11 3단계`처럼 첫 인자로 지정한다. 일반·복구 커밋 모두 같은 번호를 사용한다.
+
+`/wt:retro plans/plan.md`는 그 플랜의 implan·lwork·pwork 실행 기록에서 반복된 지적을 모아 재발 방지 후보를 `tmp/retro/`에 보고한다. 인자를 생략하면 전체 기록을 본다. 후보는 적용하지 않는다.
 
 ### Codex
 

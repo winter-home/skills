@@ -59,7 +59,7 @@ claude plugin install wt@winter-home-skills
 
 커밋된 변경은 `/wt:ccreview HEAD`, `/wt:aareview HEAD~3..HEAD`, `/wt:ssreview HEAD~3..HEAD`, `/wt:ppwork main...HEAD 110`처럼 범위를 먼저 지정한다.
 
-`/wt:implan plans/plan.md 110 3단계`는 3단계만 구현·검증·리뷰·커밋하고 종료한다. 단계 인자를 생략하면 첫 미완료 단계부터 끝까지 실행한다.
+`/wt:implan plans/plan.md 110 3단계`는 3단계만 구현·검증·리뷰·커밋한다. 단계 인자를 생략하면 첫 미완료 단계부터 끝까지 실행한다. 어느 경우든 플랜에 보류를 뺀 미완료 작업이 남지 않으면 「전체 검증」(요구사항 대조 포함)을 수행한다.
 
 지라 번호는 `/wt:lwork JIRA-1234 c11`, `/wt:implan JIRA-1234 plans/plan.md c11 3단계`처럼 첫 인자로 지정한다. 일반·복구 커밋 모두 같은 번호를 사용한다.
 

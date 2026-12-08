@@ -5,13 +5,18 @@ disable-model-invocation: true
 argument-hint: 코드리뷰 결과
 allowed-tools:
   - Read
-  - Write
-  - Bash(git *)
-  - Bash(python *)
-  - Bash(mkdir *)
-  - Bash(ls *)
-  - Bash(wc *)
-  - Bash(rm *)
+  - Grep
+  - Glob
+  - Bash(git status *)
+  - Bash(git diff *)
+  - Bash(git show *)
+  - Bash(git log *)
+  - Bash(git grep *)
+  - PowerShell(git status *)
+  - PowerShell(git diff *)
+  - PowerShell(git show *)
+  - PowerShell(git log *)
+  - PowerShell(git grep *)
 ---
 
 # vreview — 코드리뷰 결과 검토 및 개선 제안

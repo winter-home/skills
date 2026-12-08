@@ -33,7 +33,8 @@ skills/                           두 도구가 사용하는 스킬 원본
 | `commit` | 프로젝트 메시지 규칙에 따른 커밋 |
 | `prompt-master` | AI 도구용 프롬프트 작성·개선 |
 | `skcheck` | 스킬 문서·호출 설정·목록·플러그인 등록 정보의 정합성 리뷰 |
-| `takeover` | 이전 세션 기록과 현재 프로젝트 상태를 대조해 작업 맥락 복원 |
+| `handoff` | 작업 맥락·플랜·미커밋 변경·푸시하지 않은 커밋을 다른 PC용 압축 파일로 내보내기 |
+| `takeover` | 이전 세션 기록이나 handoff 압축 파일을 현재 프로젝트 상태와 대조해 작업 맥락 복원 |
 
 ## 설치
 
@@ -65,6 +66,8 @@ claude plugin install wt@winter-home-skills
 지라 번호는 `/wt:lwork JIRA-1234 c11`, `/wt:implan JIRA-1234 plans/plan.md c11 3단계`처럼 첫 인자로 지정한다. 일반·복구 커밋 모두 같은 번호를 사용한다.
 
 `/wt:retro plans/plan.md`는 그 플랜의 implan·lwork·pwork 실행 기록에서 반복된 지적을 모아 재발 방지 후보를 보고하고, `tmp/retro/`가 git에서 무시되면 그 아래에 보고서를 저장한다. 인자를 생략하면 전체 기록을 본다. 후보는 적용하지 않는다.
+
+다른 PC로 작업을 옮길 때는 원래 PC에서 `/wt:handoff plans/plan.md`를 실행한다. 담을 목록과 비밀 검사 결과를 확인받은 뒤 `tmp/handoff/<시각>/`에 압축 파일을 만들며 업로드하지 않는다. 압축 파일을 다른 PC로 옮기고, 같은 원격을 fetch한 깨끗한 clone에서 `/wt:takeover <압축 파일> 남은 단계 진행해`를 실행하면, 적용할 커밋·패치·복원 파일을 보여 주고 확인받아 fast-forward·패치 적용·파일 복원을 한 뒤 `HANDOFF.md`와 플랜으로 이어 간다. 브랜치 불일치나 충돌이 있으면 브랜치를 바꾸지 않고 멈춰 시작점을 안내한다.
 
 ### Codex
 

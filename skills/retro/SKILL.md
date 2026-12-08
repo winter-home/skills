@@ -3,7 +3,7 @@ name: retro
 description: "implan·lwork·pwork 실행 기록에서 반복된 리뷰 지적·판정을 근본 원인별로 모아 재발 방지 후보(검사·AGENTS.md 규칙·리뷰 기준·스킬 문구)를 보고한다. 후보는 적용하지 않는다."
 disable-model-invocation: true
 argument-hint: "[플랜 파일 | 실행 디렉터리… | 기간 yyyyMMdd[-yyyyMMdd]]"
-allowed-tools: Read Grep Glob Write Bash(git rev-parse *) Bash(git log *) Bash(stat *) Bash(date *) PowerShell(git rev-parse *) PowerShell(git log *) PowerShell(Get-Item *) PowerShell(Get-Date *)
+allowed-tools: Read Grep Glob Write Bash(git rev-parse *) Bash(git log *) Bash(git check-ignore *) Bash(stat *) Bash(date *) PowerShell(git rev-parse *) PowerShell(git log *) PowerShell(git check-ignore *) PowerShell(Get-Item *) PowerShell(Get-Date *)
 ---
 
 # retro — 실행 기록 회고
@@ -24,7 +24,7 @@ allowed-tools: Read Grep Glob Write Bash(git rev-parse *) Bash(git log *) Bash(s
 ## 분석
 
 1. 지적을 근본 원인별로 묶고 발생 횟수를 센다. 같은 라운드에서 같은 원인으로 나온 지적은 한 번의 발생으로 센다. 같은 발생을 여러 곳에 적은 기록(implan `progress.md`에 옮겨 적은 미적용 권고, 수용·일부 수용했지만 고치지 않은 같은 지적의 재보고)은 한 번으로 센다. 적용 기록이 없는 pwork 기록에서는 뒤 실행의 `vreview.md`가 이전 수용·일부 수용 판정을 유지하면서 미적용 상태(미적용 권고·유예 등)를 적은 같은 지적을 고치지 않은 재보고로 보고, 그런 근거 없이 다시 나온 같은 지적은 따로 세되 재보고일 수 있음을 보고에 표시한다. 기각된 같은 지적은 서로 다른 라운드·실행에서 다시 나올 때마다 센다. 「재설계 후 적용」 판정은 그 근거가 된 지적으로 센다. implan `progress.md`의 「전체 검증」에서 확인한 차이·검증 실패(기존 실패 제외)도 수용된 지적처럼 센다. 두 번 이상 발생해 수용·일부 수용된 원인과 두 번 이상 기각된 같은 지적을 반복 교훈으로 보고, 못 미치면 후보로 내지 않는다.
-2. 재발 방지 형태는 검사(스크립트·린트·테스트) → AGENTS.md 규칙 → 리뷰 기준 → 스킬 문구 순이다. 교훈마다 같은 취지의 기존 규칙을 네 형태 전체에서 찾는다. AGENTS.md 규칙은 지적 위치에 적용되는 `AGENTS.md`·`AGENTS.override.md`·`CLAUDE.md`(루트·하위 경로)에서 찾고, 그 파일들이 지정한 리뷰 지침은 리뷰 기준으로 찾는다. 플러그인의 스킬 문구·리뷰 기준은 현재 저장소가 플러그인 원본이면 저장소의 `skills/`에서, 아니면 이 스킬 디렉터리의 상위에서 찾는다.
+2. 재발 방지 형태는 검사(스크립트·린트·테스트) → AGENTS.md 규칙 → 리뷰 기준 → 스킬 문구 순이다. 교훈마다 같은 취지의 기존 규칙을 네 형태 전체에서 찾는다. AGENTS.md 규칙은 지적 위치에 적용되는 `AGENTS.md`(루트·하위 경로)에서 찾고, 그 파일들이 지정한 리뷰 지침은 리뷰 기준으로 찾는다. 플러그인의 스킬 문구·리뷰 기준은 현재 저장소가 플러그인 원본이면 저장소의 `skills/`에서, 아니면 이 스킬 디렉터리의 상위에서 찾고, 파일 위치가 아니라 내용으로 둘을 구분한다.
    - 있으면 그중 가장 앞 형태보다 한 단계 앞 형태를 상향안으로 제안하고, 이미 검사이거나 더 앞 형태로 막을 수 없으면 그 규칙의 보완을 제안한다. 그 규칙이 그 원인을 다루게 된 커밋(`git log -S`·`-p`로 이전 경로까지(`--follow`) 추적하며 표현만 바꾼 커밋은 넘긴다)을 찾아, 같은 원인을 담은 모든 기록(한 번으로 센 재보고 포함)이 그 커밋 시각보다 앞서면 후보로 내지 않는다. 발생 시각은 그 발생을 적은 기록 파일(라운드·실행의 `vreview.md`, implan 「전체 검증」은 `progress.md`)의 수정 시각으로 본다. 커밋을 찾지 못했거나 도입 커밋인지 확정할 수 없거나(얕은 이력의 경계 커밋, 이름을 바꾼 커밋 등) 발생 시각을 알 수 없으면 후보를 남기고 그 사실을 적는다. 규칙이 실행에 적용됐는지는 판정하지 않고 「보고」에 근거를 적는다.
    - 없으면 재발을 막을 수 있는 가장 앞 형태를 고른다.
 3. 저장소 루트 `tmp/retro`의 이전 `report.md`에 같은 후보가 있으면 그 경로를 적고, 적용되지 않았으면 재제안으로 표시한다.
@@ -35,7 +35,7 @@ allowed-tools: Read Grep Glob Write Bash(git rev-parse *) Bash(git log *) Bash(s
 
 ## 보고
 
-저장소 루트의 `tmp/retro/<yyyyMMdd-HHmmss>/report.md`에 쓰고 같은 내용을 출력한다.
+저장소 루트의 `tmp/retro/<yyyyMMdd-HHmmss>/report.md`에 쓰고 같은 내용을 출력한다. 보고서 디렉터리는 `git check-ignore -q <디렉터리>/`가 성공할 때만 만들고, 아니면 보고서를 출력만 한다.
 
 - 읽은 범위(실행 디렉터리 수, 기간)
 - 후보마다: 근본 원인, 근거 위치(`기록 파일:라인`, 반복 횟수), 제안 형태, 대상 파일·위치, 제안 내용, 재제안 여부(이전 보고서 경로)

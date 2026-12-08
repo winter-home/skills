@@ -64,7 +64,7 @@ claude plugin install wt@winter-home-skills
 
 지라 번호는 `/wt:lwork JIRA-1234 c11`, `/wt:implan JIRA-1234 plans/plan.md c11 3단계`처럼 첫 인자로 지정한다. 일반·복구 커밋 모두 같은 번호를 사용한다.
 
-`/wt:retro plans/plan.md`는 그 플랜의 implan·lwork·pwork 실행 기록에서 반복된 지적을 모아 재발 방지 후보를 `tmp/retro/`에 보고한다. 인자를 생략하면 전체 기록을 본다. 후보는 적용하지 않는다.
+`/wt:retro plans/plan.md`는 그 플랜의 implan·lwork·pwork 실행 기록에서 반복된 지적을 모아 재발 방지 후보를 보고하고, `tmp/retro/`가 git에서 무시되면 그 아래에 보고서를 저장한다. 인자를 생략하면 전체 기록을 본다. 후보는 적용하지 않는다.
 
 ### Codex
 

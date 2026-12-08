@@ -3,7 +3,7 @@ name: implan
 description: "플랜 전체 또는 지정한 단계의 미완료 작업을 구현·검증하고, 단계마다 lwork 루프·커밋을 수행한다. 실패한 단계는 lwork 복구로 나누거나 구현 방법을 바꿔 다시 구현한다."
 disable-model-invocation: true
 argument-hint: "[지라 티켓 번호] <플랜 파일> [lwork 리뷰어 구성 (예: c11s01a11, 기본 c11s01) [실행 단계 (예: 3단계)]]"
-allowed-tools: Read Grep Glob Edit Write Bash(git *) Bash(mkdir *) Bash(mv *) Bash(pwsh -NoProfile -File *run-reviewers.ps1*) PowerShell(git *) PowerShell(New-Item *) PowerShell(Move-Item *) PowerShell(pwsh -NoProfile -File *run-reviewers.ps1*)
+allowed-tools: Read Grep Glob Edit Write Bash(git *) Bash(mkdir *) Bash(mv *) Bash(pwsh -NoProfile -File "${CLAUDE_SKILL_DIR}/../_shared/parallel/run-sessions.ps1" *) PowerShell(git *) PowerShell(New-Item *) PowerShell(Move-Item *)
 ---
 
 # implan — 플랜 단계별 구현

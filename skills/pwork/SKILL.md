@@ -3,7 +3,7 @@ name: pwork
 description: "미커밋 변경을 새 세션의 codex·claude 리뷰어(creview·sreview·areview)로 한 번 병렬 리뷰하고, 지적이 있으면 vreview 절차로 검증한 보고서를 출력한다. 코드는 수정하지 않는다."
 disable-model-invocation: true
 argument-hint: "[리뷰어 구성 (예: c11s01a11, 기본 c11s01)] [리뷰 참고 사항 (선택)]"
-allowed-tools: Read Grep Glob Write Bash(git *) Bash(pwsh -NoProfile -File *run-reviewers.ps1*) PowerShell(git *) PowerShell(pwsh -NoProfile -File *run-reviewers.ps1*)
+allowed-tools: Read Grep Glob Write Bash(git *) Bash(pwsh -NoProfile -File "${CLAUDE_SKILL_DIR}/../_shared/parallel/run-sessions.ps1" *) PowerShell(git *)
 ---
 
 # pwork — 병렬 리뷰·검증
@@ -21,7 +21,6 @@ staged·unstaged tracked 변경을 새 세션 리뷰어들이 병렬로 한 번 
 | `a` | 구조·설계 리뷰 | `areview` |
 
 - 그룹은 소문자이며 순서는 자유다. 생략한 그룹은 `00`이다. 중복 그룹·범위를 벗어난 숫자·합계 0은 실행 전에 오류로 종료한다.
-- 기존 숫자 세 자리도 지원한다. 순서는 Codex 코드·Claude 코드·Claude 간결성 리뷰 수다. 예: `110` = `c11`, `111` = `c11s01`.
 - 구성이 없으면 `c11s01`이다. 숫자만인 토큰이나 그룹 문자 뒤 숫자로 시작하는 잘못된 구성은 참고 사항으로 넘기지 않고 오류로 종료한다.
 - 나머지 인자는 리뷰 참고 사항이다.
 - 리뷰어는 모두 서로 다른 새 세션이다.
@@ -29,19 +28,21 @@ staged·unstaged tracked 변경을 새 세션 리뷰어들이 병렬로 한 번 
 
 ## 준비
 
-1. `git status --short`로 대상을 확인한다. staged·unstaged tracked 변경이 없으면 종료한다.
-2. 리뷰어는 untracked 파일을 보지 않는다. 이번 작업에서 만든 untracked 파일은 `git add -N`으로 리뷰 범위에 넣고, 무관한 파일은 건드리지 않는다.
-3. 실행 디렉터리를 만든다: `tmp/pwork/<yyyyMMdd-HHmmss>`
+준비와 리뷰어 실행은 저장소 루트에서 한다.
+
+1. `git status --short`로 상태를 확인한다. 리뷰어는 untracked 파일을 보지 않으므로, 이번 작업에서 만든 untracked 파일은 `git add -N`으로 리뷰 범위에 넣고 무관한 파일은 건드리지 않는다.
+2. `git diff HEAD --`가 비어 있으면 "변경 사항 없음"을 보고하고 종료한다.
+3. 실행 디렉터리 `tmp/pwork/<yyyyMMdd-HHmmss>`는 `git check-ignore -q <실행 디렉터리>/`가 성공할 때만 만든다. 실패하면 실행 스크립트가 시작하지 않는다고 알리고, 사용자가 동의하면 `git rev-parse --path-format=absolute --git-path info/exclude`가 가리키는 파일 끝에 `/tmp/`를 한 줄로 추가한 뒤 다시 확인한다. 동의하지 않거나 다시 확인해도 실패하면 종료한다.
 4. 실행 디렉터리에 「brief 원칙」에 따라 `brief.md`를 작성하고 「원문 접근」을 준비한다. 플랜 작업 중이면 확인된 플랜 경로·현재 단계를 리뷰 참고 사항과 별개인 작업 맥락으로 포함한다.
 
 ### brief 원칙
 
-- 공통 작성 기준은 `../_shared/brief.md`를 따른다.
+- 공통 작성 기준은 `../_shared/parallel/brief.md`를 따른다.
 - 미커밋 리뷰의 Git 대상을 brief에 적을 때는 `git diff HEAD --` 기준의 최종 tracked 변경 전체(staged·unstaged)를 명시한다.
 - 리뷰 참고 사항은 사용자가 제공한 경우에만 적는다. 구현 구조·설계 의도·정당화 설명은 넣지 않는다.
 - 리뷰어는 요구사항 원문을 직접 읽고 평가한다. 필수 원문을 확인할 수 없으면 평가를 완료하지 않고 접근 불가를 보고한다.
 - 이전 리뷰의 지적·판정·수정 이력과 해결 여부 확인 요청은 brief·리뷰어 프롬프트에 넣지 않는다. 기각·유예·이관 목록이나 특정 지적을 다시 하지 말라는 지시도 넣지 않는다. 요구사항은 리뷰 출처·판정 없이 쓰고 이전 리뷰 보고서·기록 파일도 전달하지 않는다.
-- 리뷰를 거쳐 정한 동작·범위는 `../_shared/brief.md`에 따라 brief의 「확정 사항」으로만 적는다.
+- 리뷰를 거쳐 정한 동작·범위는 `../_shared/parallel/brief.md`에 따라 brief의 「확정 사항」으로만 적는다.
 
 ### 원문 접근
 
@@ -51,20 +52,20 @@ staged·unstaged tracked 변경을 새 세션 리뷰어들이 병렬로 한 번 
 
 ### 리뷰어 실행
 
-저장소 루트에서 실행한다. 결과 디렉터리는 실행 디렉터리다.
+결과 디렉터리는 실행 디렉터리다.
 
 ```
-pwsh -NoProfile -File "<pwork 스킬 디렉터리>/scripts/run-reviewers.ps1" -Spec <구성> -OutDir "<결과 디렉터리>" -BriefFile "<실행 디렉터리>/brief.md"
+pwsh -NoProfile -File "<이 스킬 디렉터리>/../_shared/parallel/run-sessions.ps1" -Spec <구성> -OutDir "<결과 디렉터리>" -BriefFile "<실행 디렉터리>/brief.md"
 ```
 
-「실행 환경과 대기」에 따라 모든 리뷰어가 끝날 때까지 기다린 뒤 `summary.json`을 출력한다. 리뷰어가 도는 동안 작업 트리를 수정하지 않는다.
+`<이 스킬 디렉터리>`에는 이 스킬 디렉터리의 절대 경로를 `/` 구분자로 넣고 나머지는 위 형태 그대로 쓴다. Claude Code에서 Bash 도구가 있으면 이 명령을 Bash 도구로 실행한다. `allowed-tools`의 사전 승인은 Bash 규칙에만 적용된다. 「실행 환경과 대기」에 따라 모든 리뷰어가 끝날 때까지 기다린 뒤 `summary.json`을 출력한다. 리뷰어가 도는 동안 작업 트리를 수정하지 않는다.
 
 ### 실행 결과 확인
 
 - `ok`가 false인 리뷰어(시작 실패·비정상 종료·타임아웃·빈 출력)는 `log` 끝부분으로 원인을 확인해 보고에 남기고 이번 검증에서 제외한다.
 - tracked 변경이 있는데 "변경 사항 없음"으로 끝난 리뷰는 실패로 취급한다.
 - 필수 원문에 접근하지 못한 리뷰도 실패로 취급하고 통과 근거에서 제외한다.
-- `summary.json`이 없거나 위 기준으로 성공한 리뷰어가 없으면 그 사유를 출력하고 결과 디렉터리의 `vreview.md`에 저장한 뒤 검증 없이 마친다.
+- `summary.json`이 없거나, `worktreeUnchanged`가 false이거나, 위 기준으로 성공한 리뷰어가 없으면 그 사유를 출력하고 결과 디렉터리의 `vreview.md`에 저장한 뒤 검증 없이 마친다.
 
 ### 지적 정리
 

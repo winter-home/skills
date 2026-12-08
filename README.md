@@ -46,9 +46,9 @@ claude plugin marketplace add winter-home/skills
 claude plugin install wt@winter-home-skills
 ```
 
-새 세션에서 `/wt:pwork 110`처럼 호출한다.
+새 세션에서 `/wt:pwork c11`처럼 호출한다.
 
-`/wt:pwork c11s01a11`, `/wt:lwork c11s01a11`, `/wt:implan plans/plan.md c11s01a11 3단계`처럼 리뷰 구성을 지정한다. `c`는 코드, `s`는 간결성, `a`는 구조·설계이며 각 두 자리는 Codex·Claude 수(0~2)다. 그룹 순서는 자유이고 생략한 종류는 0명이다. 기존 `110` 같은 3자리 구성도 지원하며 기본은 `c11s01`이다. 여러 계층·모듈에 걸친 변경에는 `a`를 붙인다(예: `c11s01a11`).
+`/wt:pwork c11s01a11`, `/wt:lwork c11s01a11`, `/wt:implan plans/plan.md c11s01a11 3단계`처럼 리뷰 구성을 지정한다. `c`는 코드, `s`는 간결성, `a`는 구조·설계이며 각 두 자리는 Codex·Claude 수(0~2)다. 그룹 순서는 자유이고 생략한 종류는 0명이며 기본은 `c11s01`이다. 여러 계층·모듈에 걸친 변경에는 `a`를 붙인다(예: `c11s01a11`).
 
 `/wt:areview`는 로컬 미커밋 변경을 대상으로, 여러 기능·계층의 책임 배치·의존 관계·데이터 소유권에 미치는 영향을 검토한다. `/wt:areview 인증·권한 영역의 경계`처럼 리뷰 참고 사항을 덧붙일 수 있다.
 
@@ -58,9 +58,9 @@ claude plugin install wt@winter-home-skills
 
 `/wt:rplan plans/plan.md 11`은 구현 전에 플랜을 Codex 1명·Claude 1명에게 검토시키고 결과를 검증해 권장안을 보고한다. gitignore된 플랜도 대상이며 플랜은 수정하지 않는다.
 
-커밋된 변경은 `/wt:ccreview HEAD`, `/wt:aareview HEAD~3..HEAD`, `/wt:ssreview HEAD~3..HEAD`, `/wt:ppwork main...HEAD 110`처럼 범위를 먼저 지정한다.
+커밋된 변경은 `/wt:ccreview HEAD`, `/wt:aareview HEAD~3..HEAD`, `/wt:ssreview HEAD~3..HEAD`, `/wt:ppwork main...HEAD c11`처럼 범위를 먼저 지정한다.
 
-`/wt:implan plans/plan.md 110 3단계`는 3단계만 구현·검증·리뷰·커밋한다. 단계 인자를 생략하면 첫 미완료 단계부터 끝까지 실행한다. 어느 경우든 플랜에 보류를 뺀 미완료 작업이 남지 않으면 「전체 검증」(요구사항 대조 포함)을 수행한다.
+`/wt:implan plans/plan.md c11 3단계`는 3단계만 구현·검증·리뷰·커밋한다. 단계 인자를 생략하면 첫 미완료 단계부터 끝까지 실행한다. 어느 경우든 플랜에 보류를 뺀 미완료 작업이 남지 않으면 「전체 검증」(요구사항 대조 포함)을 수행한다.
 
 지라 번호는 `/wt:lwork JIRA-1234 c11`, `/wt:implan JIRA-1234 plans/plan.md c11 3단계`처럼 첫 인자로 지정한다. 일반·복구 커밋 모두 같은 번호를 사용한다.
 

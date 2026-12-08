@@ -23,9 +23,9 @@ function Invoke-Git {
     $out
 }
 
-# Detects tracked edits and added/removed untracked files; edits inside existing untracked files are not covered.
+# Detects HEAD moves, tracked edits and added/removed untracked files; edits inside existing untracked files are not covered.
 function Get-TreeFingerprint {
-    $text = (@(Invoke-Git status --porcelain=v1 -uall) + @(Invoke-Git diff HEAD --binary)) -join "`n"
+    $text = (@(Invoke-Git rev-parse HEAD) + @(Invoke-Git status --porcelain=v1 -uall) + @(Invoke-Git diff HEAD --binary)) -join "`n"
     [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($text)))
 }
 
@@ -34,11 +34,6 @@ $counts = [ordered]@{ c = @(0, 0); s = @(0, 0); a = @(0, 0) }
 if ($Job) {
     if (-not [regex]::IsMatch($Spec, '\A[0-2]{2}\z')) { throw 'Job requires two digits, each 0-2.' }
     $counts.c = @([int][string]$Spec[0], [int][string]$Spec[1])
-}
-elseif ([regex]::IsMatch($Spec, '\A[0-2]{3}\z')) {
-    # Legacy order: Codex code, Claude code, Claude simplicity.
-    $counts.c = @([int][string]$Spec[0], [int][string]$Spec[1])
-    $counts.s = @(0, [int][string]$Spec[2])
 }
 elseif ([regex]::IsMatch($Spec, '\A(?:[csa][0-2]{2})+\z')) {
     $seen = @{}
@@ -49,7 +44,7 @@ elseif ([regex]::IsMatch($Spec, '\A(?:[csa][0-2]{2})+\z')) {
         $counts[$key] = @([int]$groupMatch.Groups[2].Value, [int]$groupMatch.Groups[3].Value)
     }
 }
-else { throw 'Review requires c/s/a groups such as c11s01a11, or three legacy digits.' }
+else { throw 'Review requires c/s/a groups such as c11s01a11.' }
 $codexCount = 0
 $claudeCount = 0
 foreach ($pair in $counts.Values) {
@@ -88,6 +83,7 @@ if (($OutDir + '\').StartsWith($Repo + '\', [StringComparison]::OrdinalIgnoreCas
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 
 $briefNote = "Read the request brief at '$BriefFile' first, then read the requirement sources it identifies before reviewing. Use the review target version of repository sources. If a required source is unavailable, explicitly report an incomplete review rather than a pass."
+# This script lives in skills/_shared/parallel/; Claude reviewers get the skills root so ../_shared/ references resolve.
 $skillsRoot = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 
 function Get-ReviewerPrompt([string]$SkillName) {
@@ -96,7 +92,7 @@ function Get-ReviewerPrompt([string]$SkillName) {
         return @(
             "Read the task brief at '$BriefFile' and its requirement sources, then independently carry out its request in the project at '$Repo'. If a required source is unavailable, explicitly report the task as incomplete. Follow applicable project instructions and the brief's scope and verification permissions."
             'This is an analysis-only task. Use read-only inspection; do not modify project files or external resources, stage, commit, or checkout. Report requested actions outside this scope without performing them.'
-            'Determine the target from the brief, not from Git diffs. A clean worktree is not a reason to skip the task. Do not invoke creview, sreview, or pjob.'
+            'Determine the target from the brief, not from Git diffs. A clean worktree is not a reason to skip the task. Do not invoke the creview, sreview, areview, ccreview, ssreview, aareview, pwork, ppwork, lwork, rplan, or pjob skills.'
             'Return the requested result in Korean, with evidence (file:line or sources), assumptions, and unverified limitations. Do not claim checks you did not perform.'
         ) -join ' '
     }

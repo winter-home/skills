@@ -3,7 +3,7 @@ name: rplan
 description: "구현 전 플랜 파일을 독립된 Codex·Claude 세션에 병렬로 검토시키고 결과를 검증해 보고한다. gitignore된 플랜도 대상으로 하며 플랜은 수정하지 않는다."
 disable-model-invocation: true
 argument-hint: "<플랜 파일> [구성 2자리, 각 0~2 (기본 11)] [검토 참고 사항]"
-allowed-tools: Read Grep Glob Write Bash(git *) Bash(pwsh -NoProfile -File *run-reviewers.ps1*) PowerShell(git *) PowerShell(pwsh -NoProfile -File *run-reviewers.ps1*)
+allowed-tools: Read Grep Glob Write Bash(git *) Bash(pwsh -NoProfile -File "${CLAUDE_SKILL_DIR}/../_shared/parallel/run-sessions.ps1" *) PowerShell(git *)
 ---
 
 # rplan — 플랜 병렬 검토
@@ -19,7 +19,7 @@ allowed-tools: Read Grep Glob Write Bash(git *) Bash(pwsh -NoProfile -File *run-
 ## 준비
 
 1. 저장소 루트에서 실행 디렉터리 `tmp/rplan/<yyyyMMdd-HHmmss>`를 만들고, 이후 명령도 저장소 루트에서 실행한다.
-2. `../_shared/brief.md`와 `../pwork/SKILL.md`의 「원문 접근」에 따라 `brief.md`를 작성한다. 요청(플랜 검토, 파일 수정 금지), 플랜 경로, 아래 「검토 기준」, `../_shared/stage-sizing.md`의 내용을 옮긴 「단계 크기 기준」, 검증 허락 범위(읽기 전용 확인), 사용자가 준 검토 참고 사항을 적는다.
+2. `../_shared/parallel/brief.md`와 `../pwork/SKILL.md`의 「원문 접근」에 따라 `brief.md`를 작성한다. 요청(플랜 검토, 파일 수정 금지), 플랜 경로, 아래 「검토 기준」, `../_shared/stage-sizing.md`의 내용을 옮긴 「단계 크기 기준」, 검증 허락 범위(읽기 전용 확인), 사용자가 준 검토 참고 사항을 적는다.
 
 ## 검토 기준
 
@@ -34,7 +34,7 @@ allowed-tools: Read Grep Glob Write Bash(git *) Bash(pwsh -NoProfile -File *run-
 
 ## 실행·검증
 
-`../pjob/SKILL.md`의 「실행」과 「검증·보고」를 따른다. 실행 디렉터리와 brief는 위에서 만든 것을 쓴다. 작업 트리 확인은 ignored 파일을 보지 않으므로 실행 전후 플랜의 `git hash-object` 값을 모두 얻고 두 값이 같을 때만 결과를 검증한다. 값을 얻지 못하거나 다르면 `worktreeUnchanged`가 false일 때처럼 검증을 중단하고 변경을 보고한다.
+`../pjob/SKILL.md`의 「실행」과 「검증·보고」를 따른다. 실행 디렉터리와 brief는 위에서 만든 것을 쓰고, 실행 명령의 `<이 스킬 디렉터리>`는 이 스킬의 디렉터리로 쓴다. 작업 트리 확인은 ignored 파일을 보지 않으므로 실행 전후 플랜의 `git hash-object` 값을 모두 얻고 두 값이 같을 때만 결과를 검증한다. 값을 얻지 못하거나 다르면 `worktreeUnchanged`가 false일 때처럼 검증을 중단하고 변경을 보고한다.
 
 ## 최종 보고
 

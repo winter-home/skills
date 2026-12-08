@@ -3,7 +3,7 @@ name: lwork
 description: "미커밋 변경을 새 세션의 codex·claude 리뷰어(creview·sreview·areview)로 병렬 리뷰하고 vreview 절차로 검증·개선한다. 성공 시 커밋한다. 3라운드부터 간결성·선택적 설계 개선·Nit만 남으면 적용 없이 권고로 보고하고 성공 종료한다. 마지막 라운드의 좁은 국소 잔여는 적용 후 확인 라운드 1회로 마무리하고, 그 외 미해결 권장안이 남으면 초기화·분할 구현으로 복구하고 세부 단계마다 커밋한다. 나눠도 풀리지 않는 실패는 구현 방법을 바꿔 대상 단계마다 세 번까지 다시 구현한다."
 disable-model-invocation: true
 argument-hint: "[지라 티켓 번호] [리뷰어 구성 (예: c11s01a11, 기본 c11s01)] [리뷰 참고 사항 (선택)]"
-allowed-tools: Read Grep Glob Edit Write Bash(git *) Bash(mkdir *) Bash(mv *) Bash(pwsh -NoProfile -File *run-reviewers.ps1*) PowerShell(git *) PowerShell(New-Item *) PowerShell(Move-Item *) PowerShell(pwsh -NoProfile -File *run-reviewers.ps1*)
+allowed-tools: Read Grep Glob Edit Write Bash(git *) Bash(mkdir *) Bash(mv *) Bash(pwsh -NoProfile -File "${CLAUDE_SKILL_DIR}/../_shared/parallel/run-sessions.ps1" *) PowerShell(git *) PowerShell(New-Item *) PowerShell(Move-Item *)
 ---
 
 # lwork — 리뷰·검증·개선 루프
@@ -27,7 +27,7 @@ allowed-tools: Read Grep Glob Edit Write Bash(git *) Bash(mkdir *) Bash(mv *) Ba
 2. pwork의 「준비」를 따르되 실행 디렉터리는 `tmp/lwork/<yyyyMMdd-HHmmss>`로 하고, 지라 번호(없으면 없음)와 기준 목록을 `ledger.md`에 기록한다. 구현 실패 요청에는 변경이 없을 때의 종료 규칙을 적용하지 않는다.
 3. 작업 맥락에 플랜 단계가 없으면, 넘겨받은 플랜이 lwork 실행 디렉터리의 `plan.md`이면 그 파일을, 아니면 실행 디렉터리에 새로 만든 `plan.md`를 쓰고 그 `1단계`를 작업 맥락으로 삼아 brief에 반영한다. 새 `plan.md`에는 제목, 요구사항, `## 1단계.`(목표, `- [ ]` 작업 항목, 완료 조건), 변경 기록을 둔다. 내용은 사용자 요청과 brief의 요구사항에서 가져오고 변경 내용(diff)으로 요구사항을 만들지 않으며, 요구사항을 정할 수 없으면 사용자에게 확인한다.
 
-- 리뷰어는 라운드마다 같은 구성으로 새로 띄운다.
+- 리뷰어는 라운드마다 같은 구성으로 새로 띄운다. pwork 실행 명령의 `<이 스킬 디렉터리>`는 사용자가 호출한 스킬의 디렉터리로 쓴다.
 - 요청 범위가 바뀌면 `brief.md`를 갱신하고 플랜에도 반영한다. lwork 실행 디렉터리의 `plan.md`는 미완료 항목·완료 조건을 맞추고, 그 밖의 플랜은 그 플랜의 갱신 규칙을 따른다.
 - 이전 라운드의 결과·`ledger.md`·`vreview.md`는 리뷰어에게 전달하지 않고 메인 에이전트의 검증·복구에만 사용한다.
 
@@ -72,7 +72,7 @@ pwork의 「리뷰」를 수행하고 출력·`vreview.md` 저장을 마친 뒤 
 - 「통합 후 적용」이면 개별 패치 대신 그룹 수정 하나로 적용한다.
 - 「재설계 후 적용」이면 현재 상태에서 제시한 경계대로 다시 설계해 구현한다.
 - 적용할 때 변경 파일에 해당하는 저장소 규칙을 따르고 「구현 결과 확인」을 수행한다. `git add -N` 외의 stage와 commit은 「성공 후 처리」와 「복구」의 세부 단계 커밋에서만 한다.
-- 수용해 적용한 지적으로 정한 동작·완료 조건과 그 밖에 라운드 중 정한 동작·범위, 사용자 결정을 기다리게 된 사항은 그 라운드에서 brief의 「확정 사항」에 반영한다(`../_shared/brief.md`).
+- 수용해 적용한 지적으로 정한 동작·완료 조건과 그 밖에 라운드 중 정한 동작·범위, 사용자 결정을 기다리게 된 사항은 그 라운드에서 brief의 「확정 사항」에 반영한다(`../_shared/parallel/brief.md`).
 - `ledger.md`에 라운드 기록을 덧붙인다: 지적 요약(리뷰어, `파일:라인`), 판정과 그 근거 한 줄(이관이면 플랜 위치, 리뷰어 심각도를 낮췄으면 그 근거 포함), 적용 여부, 수정한 파일.
 
 ## 복구

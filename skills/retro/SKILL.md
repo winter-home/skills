@@ -14,7 +14,7 @@ allowed-tools: Read Grep Glob Write Bash(git rev-parse *) Bash(git log *) Bash(s
 
 저장소 루트(`git rev-parse --show-toplevel`)의 `tmp/implan`·`tmp/lwork`·`tmp/pwork` 실행 디렉터리에서 `progress.md`·`ledger.md`·`vreview.md`(하위 `round-N`·`step-N/round-N`과 `replan-M/` 아래 같은 경로 포함)를 읽는다. 인자로 범위를 좁힌다.
 
-- 플랜 파일: `progress.md`에 그 경로를 기록한 implan 실행 디렉터리와, `brief.md`에 작업 대상 플랜으로 그 경로를 적은 lwork·pwork 실행 디렉터리. 경로는 양쪽 모두 저장소 루트 기준 상대 경로(`/` 구분)로 바꿔 비교한다. 플랜 파일이 실행 디렉터리 안(lwork 복구의 `plan.md`)에 있으면 그 실행 디렉터리도 포함한다.
+- 플랜 파일: `progress.md`에 그 경로를 기록한 implan 실행 디렉터리와, `brief.md`에 작업 대상 플랜으로 그 경로를 적은 lwork·pwork 실행 디렉터리. 경로는 양쪽 모두 저장소 루트 기준 상대 경로(`/` 구분)로 바꿔 비교한다. 플랜 파일이 실행 디렉터리 안(lwork의 `plan.md`)에 있으면 그 실행 디렉터리도 포함한다.
 - 실행 디렉터리: 지정한 디렉터리
 - 기간: 디렉터리 이름(`yyyyMMdd-HHmmss`)의 날짜가 기간 안인 것
 - 없으면 전체

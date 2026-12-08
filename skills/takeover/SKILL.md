@@ -13,14 +13,13 @@ allowed-tools:
   - Bash(git diff *)
   - Bash(git log *)
   - Bash(git show *)
+  - Bash(git check-ignore *)
   - Bash(jq *)
-  - 'PowerShell(python "${CLAUDE_SKILL_DIR}/scripts/read-session.py" *)'
-  - 'PowerShell(python3 "${CLAUDE_SKILL_DIR}/scripts/read-session.py" *)'
-  - 'PowerShell(uv run --no-project --with claude-agent-sdk python "${CLAUDE_SKILL_DIR}/scripts/read-session.py" *)'
   - PowerShell(git status *)
   - PowerShell(git diff *)
   - PowerShell(git log *)
   - PowerShell(git show *)
+  - PowerShell(git check-ignore *)
   - PowerShell(jq *)
 ---
 
@@ -31,14 +30,14 @@ allowed-tools:
 ## 기록 읽기
 
 1. 원본 대화를 수정·재개하거나 메시지를 보내지 않고 저장된 기록만 읽는다. Codex 앱의 대화 읽기 도구가 있으면 먼저 사용하고, 없거나 원문이 부족하면 아래 보조 스크립트를 쓴다. Claude는 보조 스크립트를 쓴다.
-2. 아래 명령의 스크립트 경로는 이 스킬 디렉터리를 기준으로 해석한다. Python 3.10 이상이 필요하며 Codex 조회에는 `codex` CLI, Claude 조회에는 `claude-agent-sdk`가 필요하다. SDK가 없고 `uv`가 있으면 같은 명령을 `uv run --no-project --with claude-agent-sdk python ...`으로 실행한다. 전역 설치나 설정 변경은 하지 않는다.
+2. 아래 명령의 `<이 스킬 디렉터리>`에는 이 스킬 디렉터리의 절대 경로를 `/` 구분자로 넣고 나머지는 그대로 쓴다. Claude Code에서 Bash 도구가 있으면 사전 승인이 적용되도록 이 명령을 Bash 도구로 실행한다. Python 3.10 이상이 필요하며 Codex 조회에는 `codex` CLI, Claude 조회에는 `claude-agent-sdk`가 필요하다. SDK가 없고 `uv`가 있으면 같은 명령을 `uv run --no-project --with claude-agent-sdk python ...`으로 실행한다. 전역 설치나 설정 변경은 하지 않는다.
 
    ```text
-   python "<스킬 디렉터리>/scripts/read-session.py" codex <ID>
-   python "<스킬 디렉터리>/scripts/read-session.py" claude <ID>
+   python "<이 스킬 디렉터리>/scripts/read-session.py" codex <ID>
+   python "<이 스킬 디렉터리>/scripts/read-session.py" claude <ID>
    ```
 
-3. 조회 출력은 작업 프로젝트의 ignored `tmp/`에 파일로 저장한 뒤 앞부분의 커서·조회 한계를 먼저 읽는다. `nextCursor`가 있으면 `--cursor "<값>"`으로 이어서 읽으며 페이지 크기는 `--limit`(기본 20)으로 지정한다. 긴 단일 값은 `jq -r '.items[0] | tojson | .[0:4000]' "<출력 파일>"`처럼 항목 번호·문자 범위를 바꿔 나눠 읽는다. 부분 읽기 도구가 없거나 출력이 잘렸으면 해당 범위를 미확인으로 남긴다.
+3. 조회 출력은 작업 프로젝트의 `tmp/` 아래에 파일로 저장한다. 저장 전에 `git check-ignore -q <저장 경로>`로 git에서 무시되는지 확인하고, 무시되지 않거나 Git 저장소가 아니면 저장 위치를 사용자에게 확인한다. 저장한 뒤 앞부분의 커서·조회 한계를 먼저 읽는다. `nextCursor`가 있으면 `--cursor "<값>"`으로 이어서 읽으며 페이지 크기는 `--limit`(기본 20)으로 지정한다. 긴 단일 값은 `jq -r '.items[0] | tojson | .[0:4000]' "<출력 파일>"`처럼 항목 번호·문자 범위를 바꿔 나눠 읽는다. 부분 읽기 도구가 없거나 출력이 잘렸으면 해당 범위를 미확인으로 남긴다.
 4. Claude SDK 결과는 압축 전 대화·메타 메시지 등이 빠질 수 있는 가시 대화다. `nextCursor=null`도 전체 원문 조회 완료를 뜻하지 않는다. `rawTranscriptPaths`의 원문에서 최초 요구사항과 필요한 지시를 보완하고, 압축 요약·메타 표시와 분기 관계를 확인해 폐기된 분기를 현재 지시로 섞지 않는다. 원문이 없거나 여러 개라 대상을 확정할 수 없으면 해당 범위를 미확인으로 남긴다.
 5. 최근 상태뿐 아니라 최초 목표와 이후 변경·취소된 지시를 확인할 만큼 앞선 기록도 읽는다. 도구 결과·첨부·연결된 플랜은 판단에 필요한 원문을 추가 확인한다. 읽은 범위와 잘림·접근 불가·유실을 밝히고, 불완전한 기록을 전체 이력으로 단정하지 않는다. ID를 찾지 못하거나 필수 기록에 접근할 수 없으면 복원 미완료로 보고한다.
 

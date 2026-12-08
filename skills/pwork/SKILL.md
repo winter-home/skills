@@ -58,7 +58,7 @@ staged·unstaged tracked 변경을 새 세션 리뷰어들이 병렬로 한 번 
 pwsh -NoProfile -File "<이 스킬 디렉터리>/../_shared/parallel/run-sessions.ps1" -Spec <구성> -OutDir "<결과 디렉터리>" -BriefFile "<실행 디렉터리>/brief.md"
 ```
 
-`<이 스킬 디렉터리>`에는 이 스킬 디렉터리의 절대 경로를 `/` 구분자로 넣고 나머지는 위 형태 그대로 쓴다. Claude Code에서 Bash 도구가 있으면 이 명령을 Bash 도구로 실행한다. `allowed-tools`의 사전 승인은 Bash 규칙에만 적용된다. 「실행 환경과 대기」에 따라 모든 리뷰어가 끝날 때까지 기다린 뒤 `summary.json`을 출력한다. 리뷰어가 도는 동안 작업 트리를 수정하지 않는다.
+`<이 스킬 디렉터리>`에는 이 스킬 디렉터리의 절대 경로를 `/` 구분자로 넣고 나머지는 위 형태 그대로 쓴다. Claude Code에서 Bash 도구가 있으면 사전 승인이 적용되도록 이 명령을 Bash 도구로 실행한다. 「실행 환경과 대기」에 따라 모든 리뷰어가 끝날 때까지 기다린 뒤 `summary.json`을 출력한다. 리뷰어가 도는 동안 작업 트리를 수정하지 않는다.
 
 ### 실행 결과 확인
 

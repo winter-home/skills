@@ -56,7 +56,7 @@ claude plugin install wt@winter-home-skills
 
 `/wt:mkplan 로그인 기능 구현`은 프로젝트 루트의 `plans/`에 `202610311005_로그인-기능-구현.md` 같은 플랜을 생성한다. `/wt:mkplan JIRA-1234 로그인 기능 구현`처럼 지라 번호를 앞에 주면 파일명이 `202610311005_JIRA-1234-로그인-기능-구현.md`가 된다. 단계별 체크리스트·완료 조건과 진행 중 갱신 규칙을 포함하며 구현은 시작하지 않는다. Git 저장소에서 생성할 플랜 파일이 무시되지 않으면 동의를 받아 저장소의 `info/exclude`에 `/plans/`를 추가한다.
 
-`/wt:rplan plans/plan.md 11`은 구현 전에 플랜을 Codex 1명·Claude 1명에게 검토시키고 결과를 검증해 권장안을 보고한다. gitignore된 플랜도 대상이며 플랜은 수정하지 않는다.
+`/wt:rplan plans/plan.md 11`은 구현 전에 플랜을 Codex 1명·Claude 1명에게 검토시키고 결과를 검증해 권장안을 보고한다. git에서 무시된 플랜도 대상이며 플랜은 수정하지 않는다.
 
 커밋된 변경은 `/wt:ccreview HEAD`, `/wt:aareview HEAD~3..HEAD`, `/wt:ssreview HEAD~3..HEAD`, `/wt:ppwork main...HEAD c11`처럼 범위를 먼저 지정한다.
 

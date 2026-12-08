@@ -30,7 +30,7 @@ allowed-tools: Read Grep Glob Write Bash(git *) Bash(pwsh -NoProfile -File "${CL
 pwsh -NoProfile -File "<이 스킬 디렉터리>/../_shared/parallel/run-sessions.ps1" -Job -Spec <구성> -OutDir "<실행 디렉터리>" -BriefFile "<실행 디렉터리>/brief.md"
 ```
 
-`<이 스킬 디렉터리>`에는 이 스킬 디렉터리의 절대 경로를 `/` 구분자로 넣고 나머지는 위 형태 그대로 쓴다. Claude Code에서 Bash 도구가 있으면 이 명령을 Bash 도구로 실행한다. `allowed-tools`의 사전 승인은 Bash 규칙에만 적용된다. `../pwork/SKILL.md`의 「실행 환경과 대기」만 따른다. 분리 프로세스에도 `-Job`과 필요한 `-SourceDirsFile`을 전달한다. 실행 중 작업 트리를 수정하지 않고, 모든 에이전트가 끝난 뒤 `summary.json`을 출력한다.
+`<이 스킬 디렉터리>`에는 이 스킬 디렉터리의 절대 경로를 `/` 구분자로 넣고 나머지는 위 형태 그대로 쓴다. Claude Code에서 Bash 도구가 있으면 사전 승인이 적용되도록 이 명령을 Bash 도구로 실행한다. `../pwork/SKILL.md`의 「실행 환경과 대기」만 따른다. 분리 프로세스에도 `-Job`과 필요한 `-SourceDirsFile`을 전달한다. 실행 중 작업 트리를 수정하지 않고, 모든 에이전트가 끝난 뒤 `summary.json`을 출력한다.
 
 - `ok`가 false인 결과는 로그로 원인을 확인해 제외·보고한다. 필수 원문에 접근하지 못했거나 미커밋 변경이 없다는 이유로 요청을 수행하지 않은 결과도 실패다. `summary.json`이 없거나 전부 실패하면 중단한다.
 - `worktreeUnchanged`가 false이면 결과 검증을 중단하고 변경을 보고한다. 자동으로 되돌리지 않는다.

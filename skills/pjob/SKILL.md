@@ -2,7 +2,7 @@
 name: pjob
 description: "코드·문서·기능의 점검·분석·설계 요청을 독립된 Codex·Claude 세션에 병렬 전달하고 결과의 근거와 요청 충족 여부를 검증해 보고한다. 미커밋 변경에 한정하지 않으며 코드는 수정하지 않는다."
 disable-model-invocation: true
-argument-hint: "<구성 2자리, 각 0~2> <작업 요청>"
+argument-hint: "<세션 구성 (예: j21)> <작업 요청>"
 allowed-tools: Read Grep Glob Write Bash(git *) Bash(pwsh -NoProfile -File "${CLAUDE_SKILL_DIR}/../_shared/parallel/run-sessions.ps1" *) PowerShell(git *)
 ---
 
@@ -12,9 +12,9 @@ allowed-tools: Read Grep Glob Write Bash(git *) Bash(pwsh -NoProfile -File "${CL
 
 ## 인자
 
-첫 인자는 두 자리 구성이다. 첫 자리는 Codex, 둘째는 Claude 수이며 각 0~2, `00`은 오류다. 나머지는 필수 작업 요청이다. 잘못된 구성이나 빈 요청은 실행 전에 종료한다.
+첫 인자는 `j` 뒤에 Codex·Claude 수 두 자리(각 0~2)를 붙인 세션 구성이다. 형식이 다르거나 `j00`이면 실행 전에 오류로 종료한다. 나머지는 필수 작업 요청이며 비어 있으면 종료한다.
 
-예: `/wt:pjob 21 로그인 기능과 관련된 부분에 문제 없는지 확인해봐`
+예: `/wt:pjob j21 로그인 기능과 관련된 부분에 문제 없는지 확인해봐`
 
 ## 준비
 
@@ -27,10 +27,10 @@ allowed-tools: Read Grep Glob Write Bash(git *) Bash(pwsh -NoProfile -File "${CL
 모든 에이전트에 같은 brief를 전달한다. 리뷰 스킬을 지정하지 않고 요청 자체를 수행하게 한다.
 
 ```
-pwsh -NoProfile -File "<이 스킬 디렉터리>/../_shared/parallel/run-sessions.ps1" -Job -Spec <구성> -OutDir "<실행 디렉터리>" -BriefFile "<실행 디렉터리>/brief.md"
+pwsh -NoProfile -File "<이 스킬 디렉터리>/../_shared/parallel/run-sessions.ps1" -Job -Spec <두 자리> -OutDir "<실행 디렉터리>" -BriefFile "<실행 디렉터리>/brief.md"
 ```
 
-`<이 스킬 디렉터리>`에는 이 스킬 디렉터리의 절대 경로를 `/` 구분자로 넣고 나머지는 위 형태 그대로 쓴다. Claude Code에서 Bash 도구가 있으면 사전 승인이 적용되도록 이 명령을 Bash 도구로 실행한다. `../pwork/SKILL.md`의 「실행 환경과 대기」만 따른다. 분리 프로세스에도 `-Job`과 필요한 `-SourceDirsFile`을 전달한다. 실행 중 작업 트리를 수정하지 않고, 모든 에이전트가 끝난 뒤 `summary.json`을 출력한다.
+`<이 스킬 디렉터리>`에는 이 스킬 디렉터리의 절대 경로를 `/` 구분자로 넣고, `<두 자리>`에는 세션 구성에서 `j`를 뺀 숫자를 넣으며, 나머지는 위 형태 그대로 쓴다. Claude Code에서 Bash 도구가 있으면 사전 승인이 적용되도록 이 명령을 Bash 도구로 실행한다. `../pwork/SKILL.md`의 「실행 환경과 대기」만 따른다. 분리 프로세스에도 `-Job`, `-Spec <두 자리>`, 필요한 `-SourceDirsFile`을 전달한다. 실행 중 작업 트리를 수정하지 않고, 모든 에이전트가 끝난 뒤 `summary.json`을 출력한다.
 
 - `ok`가 false인 결과는 로그로 원인을 확인해 제외·보고한다. 필수 원문에 접근하지 못했거나 미커밋 변경이 없다는 이유로 요청을 수행하지 않은 결과도 실패다. `summary.json`이 없거나 전부 실패하면 중단한다.
 - `worktreeUnchanged`가 false이면 결과 검증을 중단하고 변경을 보고한다. 자동으로 되돌리지 않는다.

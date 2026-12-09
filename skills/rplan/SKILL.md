@@ -2,7 +2,7 @@
 name: rplan
 description: "구현 전 플랜 파일을 독립된 Codex·Claude 세션에 병렬로 검토시키고 결과를 검증해 보고한다. git에서 무시된 플랜도 대상으로 하며 플랜은 수정하지 않는다."
 disable-model-invocation: true
-argument-hint: "<플랜 파일> [구성 2자리, 각 0~2 (기본 11)] [검토 참고 사항]"
+argument-hint: "<플랜 파일> [세션 구성 (예: j21, 기본 j11)] [검토 참고 사항]"
 allowed-tools: Read Grep Glob Write Bash(git *) Bash(pwsh -NoProfile -File "${CLAUDE_SKILL_DIR}/../_shared/parallel/run-sessions.ps1" *) PowerShell(git *)
 ---
 
@@ -13,7 +13,7 @@ allowed-tools: Read Grep Glob Write Bash(git *) Bash(pwsh -NoProfile -File "${CL
 ## 인자
 
 - 첫 인자는 플랜 파일 경로다. 없거나 파일이 없으면 종료한다. 호출 위치 기준으로 확인한 절대 경로를 brief에 적는다.
-- 둘째 인자가 두 자리 숫자면 구성이다. 첫 자리는 Codex, 둘째는 Claude 수이며 각 0~2, `00`은 오류다. 숫자로만 된 둘째 인자가 이 형식이 아니면 참고 사항으로 넘기지 않고 실행 전에 오류로 종료한다. 없으면 `11`이다.
+- 둘째 인자가 `j`와 두 자리면 세션 구성이며, 두 자리는 Codex·Claude 수(각 0~2)다. 숫자로만 된 토큰, `j` 뒤에 숫자가 오는 토큰, `c11`·`c11s01`처럼 영문자 하나와 숫자 두 자리가 이어진 토큰 중 올바른 구성이 아닌 것(`j00` 포함)은 참고 사항으로 넘기지 않고 실행 전에 오류로 종료한다. 없으면 `j11`이다.
 - 나머지 인자는 검토 참고 사항이다.
 
 ## 준비

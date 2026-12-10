@@ -12,7 +12,7 @@ allowed-tools: Read Grep Glob Write Bash(git *) Bash(pwsh -NoProfile -File "${CL
 
 ## 인자
 
-- 첫 인자는 플랜 파일 경로다. 없거나 파일이 없으면 종료한다. 호출 위치 기준으로 확인한 절대 경로를 brief에 적는다.
+- 첫 인자는 플랜 파일 경로다. 첫 인자가 없거나, 호출 위치 기준으로 확인한 경로에 파일이 없으면 종료한다.
 - 둘째 인자가 `j`와 두 자리면 세션 구성이며, 두 자리는 Codex·Claude 수(각 0~2)다. 숫자로만 된 토큰, `j` 뒤에 숫자가 오는 토큰, `c11`·`c11s01`처럼 영문자 하나와 숫자 두 자리가 이어진 토큰 중 올바른 구성이 아닌 것(`j00` 포함)은 참고 사항으로 넘기지 않고 실행 전에 오류로 종료한다. 없으면 `j11`이다.
 - 나머지 인자는 검토 참고 사항이다.
 
@@ -21,7 +21,7 @@ allowed-tools: Read Grep Glob Write Bash(git *) Bash(pwsh -NoProfile -File "${CL
 준비와 실행은 저장소 루트에서 한다.
 
 1. 실행 디렉터리 `tmp/rplan/<yyyyMMdd-HHmmss>`는 `git check-ignore -q <실행 디렉터리>/`가 성공할 때만 만든다. 실패하면 실행 스크립트가 시작하지 않는다고 알리고, 사용자가 동의하면 `git rev-parse --path-format=absolute --git-path info/exclude`가 가리키는 파일 끝에 `/tmp/`를 한 줄로 추가한 뒤 다시 확인한다. 동의하지 않거나 다시 확인해도 실패하면 종료한다.
-2. `../_shared/parallel/brief.md`와 `../pwork/SKILL.md`의 「원문 접근」에 따라 실행 디렉터리에 `brief.md`를 작성한다. 요청(플랜 검토, 파일 수정 금지), 플랜 경로, 아래 「검토 기준」, `../_shared/stage-sizing.md`의 내용을 옮긴 「단계 크기 기준」, 검증 허락 범위(읽기 전용 확인), 사용자가 준 검토 참고 사항을 적는다.
+2. `../_shared/parallel/brief.md`와 `../pwork/SKILL.md`의 「원문 접근」에 따라 실행 디렉터리에 `brief.md`를 작성한다. 요청(플랜 검토, 파일 수정 금지), 플랜 경로(저장소 안의 플랜은 저장소 루트 기준 `/` 구분 상대 경로, 밖의 플랜은 절대 경로), 아래 「검토 기준」, `../_shared/stage-sizing.md`의 내용을 옮긴 「단계 크기 기준」, 검증 허락 범위(읽기 전용 확인), 사용자가 준 검토 참고 사항을 적는다.
 
 ## 검토 기준
 

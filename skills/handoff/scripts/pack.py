@@ -44,7 +44,7 @@ DIFF_FLAGS = ("--no-ext-diff", "--no-textconv", "--no-color", "--src-prefix=a/",
               "--submodule=short", "--find-renames", "--unified=3",
               # `git add -N` files only in changes.patch, as new files; work inside a submodule stays out.
               "--ita-invisible-in-index", "--ignore-submodules=dirty")
-RUN_RECORDS = (("implan", "progress.md"), ("lwork", "brief.md"), ("pwork", "brief.md"))
+RUN_RECORDS = (("implan", "progress.md"), ("lwork", "brief.md"), ("pwork", "brief.md"), ("rplan", "brief.md"))
 BUNDLE = "git/commits.bundle"
 HUNK = re.compile(rb"^@@ -\d+(?:,\d+)? \+(\d+)(?:,\d+)? @@")
 QUOTED = re.compile(rb'"(?:[^"\\]|\\.)*"')
@@ -349,24 +349,28 @@ def fold(text):
     return text.lower() if os.name == "nt" else text
 
 
+def run_entries(root, kind, warnings):
+    """Entries under tmp/<kind>; a listing that fails goes to warnings."""
+    base = root / "tmp" / kind
+    if not base.is_dir():
+        return []
+    try:
+        return sorted(base.iterdir())
+    except OSError as e:
+        warnings.append({"path": base.relative_to(root).as_posix(), "reason": f"cannot read: {e.strerror or e}"})
+        return []
+
+
 def related_run_dirs(root, plan_rel, warnings):
-    """Run directories whose records name the plan, following retro's plan-path rule.
-    A record that cannot be read goes to warnings."""
+    """Run directories whose records name the plan, following retro's plan-path rule,
+    and mkplan run directories the plan names. A file that cannot be read goes to warnings."""
     dirs = set()
     parts = PurePosixPath(plan_rel).parts
     if len(parts) >= 4 and fold(parts[0]) == "tmp" and fold(parts[1]) in {k for k, _ in RUN_RECORDS}:
         dirs.add("/".join(parts[:3]))
     needles = (fold(plan_rel), fold(root.as_posix() + "/" + plan_rel))
     for kind, record in RUN_RECORDS:
-        base = root / "tmp" / kind
-        if not base.is_dir():
-            continue
-        try:
-            runs = sorted(base.iterdir())
-        except OSError as e:
-            warnings.append({"path": base.relative_to(root).as_posix(), "reason": f"cannot read: {e.strerror or e}"})
-            continue
-        for run in runs:
+        for run in run_entries(root, kind, warnings):
             f = run / record
             try:
                 if blocked(root, f.relative_to(root).as_posix()) or not f.is_file():
@@ -377,6 +381,18 @@ def related_run_dirs(root, plan_rel, warnings):
                 continue
             if any(mentions(text, n) for n in needles):
                 dirs.add(run.relative_to(root).as_posix())
+    # mkplan's design comparison runs before the plan exists, so the plan names its run directory.
+    try:
+        plan_text = "" if blocked(root, plan_rel) else fold(
+            (root / plan_rel).read_text(encoding="utf-8", errors="replace").replace("\\", "/"))
+    except OSError as e:
+        warnings.append({"path": plan_rel, "reason": f"cannot read: {e.strerror or e}"})
+        plan_text = ""
+    if plan_text:
+        for run in run_entries(root, "mkplan", warnings):
+            rel = run.relative_to(root).as_posix()
+            if any(mentions(plan_text, fold(n)) for n in (rel, run.as_posix())) and run.is_dir():
+                dirs.add(rel)
     return sorted(dirs)
 
 

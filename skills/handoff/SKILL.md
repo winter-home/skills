@@ -72,8 +72,8 @@ allowed-tools:
 - `git/changes.patch`: `git diff HEAD --binary`(staged·unstaged)
 - `git/commits.bundle`: 어느 원격에도 없는 커밋(`HEAD --not --remotes`)이 있을 때
 - `files/`: ignored가 아닌 untracked 파일
-- `--plan <플랜>`: 플랜 파일과 관련 실행 디렉터리(`tmp/implan/*/progress.md`, `tmp/lwork/*/brief.md`, `tmp/pwork/*/brief.md`에 그 플랜 경로가 있는 디렉터리와, 플랜이 실행 디렉터리 안에 있으면 그 디렉터리)
-- `manifest.json`: 원격 URL(인증 정보 제거), 브랜치, HEAD, upstream, 원래 루트 절대 경로, 같은 이름의 원격 브랜치가 받는 쪽 기준 커밋의 조상인지(`repo.branchOnRemote`), 파일별 크기·sha256, 푸시하지 않은 커밋, 받는 쪽 기준 커밋(`repo.baseCommit`), 옮기지 못한 것(`warnings`: 읽지 못한 디렉터리·실행 기록, 포인터만 담기는 Git LFS 파일), 생성 시각, OS
+- `--plan <플랜>`: 플랜 파일과 관련 실행 디렉터리(`tmp/implan/*/progress.md`, `tmp/lwork/*/brief.md`, `tmp/pwork/*/brief.md`, `tmp/rplan/*/brief.md`에 그 플랜 경로가 있는 디렉터리, 플랜이 경로를 적은 `tmp/mkplan/*` 디렉터리, 플랜이 실행 디렉터리 안에 있으면 그 디렉터리)
+- `manifest.json`: 원격 URL(인증 정보 제거), 브랜치, HEAD, upstream, 원래 루트 절대 경로, 같은 이름의 원격 브랜치가 받는 쪽 기준 커밋의 조상인지(`repo.branchOnRemote`), 파일별 크기·sha256, 푸시하지 않은 커밋, 받는 쪽 기준 커밋(`repo.baseCommit`), 옮기지 못한 것(`warnings`: 읽지 못한 디렉터리·실행 기록, mkplan 실행 디렉터리를 찾지 못하게 한 읽지 못한 플랜, 포인터만 담기는 Git LFS 파일), 생성 시각, OS
 
 에이전트는 이 대화의 작업을 기준으로 아래를 정한다.
 

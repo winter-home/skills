@@ -6,7 +6,7 @@ param(
     [string]$Repo = (Get-Location).Path,
     [string]$CodexModel = 'gpt-6.2-sol',
     [string]$ClaudeModel = 'opus',
-    [string]$CodexEffort = 'xhigh',
+    [string]$CodexEffort = 'high',
     [string]$ClaudeEffort = 'high',
     [ValidateSet('read-only', 'workspace-write', 'danger-full-access')][string]$CodexSandbox = 'read-only',
     [int]$TimeoutMinutes = 60,

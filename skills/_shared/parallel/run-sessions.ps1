@@ -29,6 +29,17 @@ function Get-TreeFingerprint {
     [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($text)))
 }
 
+# Usage limits stop the caller instead of counting as a review failure, so they are classified separately.
+# Claude: result JSON from a real 429 run reports api_error_status 429 and api_error usage_limit_reached.
+function Test-ClaudeUsageLimit($Result) {
+    [bool]$Result.is_error -and ($Result.api_error -eq 'usage_limit_reached' -or $Result.api_error_status -eq 429)
+}
+
+# Codex: codex-cli 0.178.0 prints errors on stderr as 'ERROR: ...'; its limit messages read "You've hit your usage limit".
+function Test-CodexUsageLimit([string]$Stderr) {
+    [regex]::IsMatch($Stderr, '(?im)^ERROR:.*(hit your usage limit|usage_limit_reached|usage_limit_exceeded)')
+}
+
 if ($Job -and $CommitRange) { throw 'Job and CommitRange cannot be combined; specify the target in the brief.' }
 $counts = [ordered]@{ c = @(0, 0); s = @(0, 0); a = @(0, 0) }
 if ($Job) {
@@ -112,7 +123,7 @@ function Add-Reviewer([string]$Name, [string]$Kind, [string[]]$Arguments) {
             Name = $Name; Kind = $Kind; Arguments = $Arguments
             Output = Join-Path $OutDir "$Name.md"; Log = Join-Path $OutDir "$Name.log"
             Process = $null; StdoutTask = $null; StderrTask = $null
-            ExitCode = $null; TimedOut = $false; Seconds = 0; Error = $null; CostUsd = $null
+            ExitCode = $null; TimedOut = $false; Seconds = 0; Error = $null; CostUsd = $null; UsageLimit = $false
         })
 }
 
@@ -197,12 +208,20 @@ foreach ($r in ($reviewers | Where-Object Process)) {
         try {
             $json = $stdout | ConvertFrom-Json
             $r.CostUsd = $json.total_cost_usd
-            if ($json.is_error) { $r.Error = 'claude reported is_error' }
+            if (Test-ClaudeUsageLimit $json) {
+                $r.UsageLimit = $true
+                $r.Error = "usage limit: $($json.result)"
+            }
+            elseif ($json.is_error) { $r.Error = 'claude reported is_error' }
             elseif ($json.result) { Set-Content -LiteralPath $r.Output -Value $json.result -Encoding utf8NoBOM }
         }
         catch {
             $r.Error = 'claude output is not JSON'
         }
+    }
+    elseif (-not $r.TimedOut -and $r.ExitCode -ne 0 -and (Test-CodexUsageLimit $stderr)) {
+        $r.UsageLimit = $true
+        $r.Error = 'usage limit: codex'
     }
 }
 
@@ -222,6 +241,7 @@ $summary = [ordered]@{
                 exitCode = $_.ExitCode
                 timedOut = $_.TimedOut
                 error    = $_.Error
+                usageLimit = $_.UsageLimit
                 seconds  = $_.Seconds
                 costUsd  = $_.CostUsd
                 output   = $_.Output

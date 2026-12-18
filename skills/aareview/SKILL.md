@@ -15,7 +15,6 @@ allowed-tools: Read Grep Glob Bash(git status *) Bash(git diff *) Bash(git show 
 `../_shared/review/commit-range-scope.md`를 완전히 읽고 그에 따라 범위와 근거를 확인한다. 이 스킬은 다음을 더한다.
 
 - 구조적 영향을 판단하는 데 필요한 기존 코드·문서와 변경 단위가 닿는 경계까지 조사한다. 기존 구조는 비교 기준 tree에서 확인해 종료 tree의 구조와 비교한다.
-- 검토 영역에 적용되는 `AGENTS.md`에 지정된 리뷰·설계 지침을 확인한다.
 - 필수 자료에 접근할 수 없으면 검토 미완료와 접근 불가 범위를 보고한다.
 
 ## 리뷰

@@ -20,12 +20,10 @@ allowed-tools: Read Grep Glob Write Bash(git *) Bash(pwsh -NoProfile -File "${CL
 
 준비와 실행은 저장소 루트에서 한다.
 
-1. 실행 디렉터리 `tmp/rplan/<yyyyMMdd-HHmmss>`는 `git check-ignore -q <실행 디렉터리>/`가 성공할 때만 만든다. 실패하면 실행 스크립트가 시작하지 않는다고 알리고, 사용자가 동의하면 `git rev-parse --path-format=absolute --git-path info/exclude`가 가리키는 파일 끝에 `/tmp/`를 한 줄로 추가한 뒤 다시 확인한다. 동의하지 않거나 다시 확인해도 실패하면 종료한다.
+1. 실행 디렉터리 `tmp/rplan/<yyyyMMdd-HHmmss>`는 `../pwork/SKILL.md`의 「준비」 3과 같은 무시 확인을 거쳐 만든다.
 2. `../_shared/parallel/brief.md`와 `../pwork/SKILL.md`의 「원문 접근」에 따라 실행 디렉터리에 `brief.md`를 작성한다. 요청(플랜 검토, 파일 수정 금지), 플랜 경로(저장소 안의 플랜은 저장소 루트 기준 `/` 구분 상대 경로, 밖의 플랜은 절대 경로), 아래 「검토 기준」, `../_shared/stage-sizing.md`의 내용을 옮긴 「단계 크기 기준」, 검증 허락 범위(읽기 전용 확인), 사용자가 준 검토 참고 사항을 적는다.
 
 ## 검토 기준
-
-플랜 원문과 관련 코드·문서를 직접 읽고 확인한다.
 
 - 요구사항: 사용자 요청·합의 범위의 누락, 요구사항·단계 사이의 모순, 확정되지 않은 내용을 확정된 요구사항처럼 쓴 곳
 - 단계: 단계 크기 기준에 맞는 크기, 선행 관계(보류·확인 필요 표식이 막는 작업에 의존하는 단계 포함)의 누락·순환, 단계마다 확인 가능한 완료 조건

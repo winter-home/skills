@@ -8,15 +8,6 @@ allowed-tools: Read Grep Glob Bash(git status *) Bash(git diff *) Bash(git show 
 
 # aareview — 커밋 범위 아키텍처·구조 설계 리뷰
 
-사용자가 제공한 인자(`$ARGUMENTS`)의 단일 커밋 또는 커밋 범위가 추가·변경한 단위와 그것이 닿는 경계의 구조 설계를 리뷰한다. 범위 뒤의 나머지 인자는 리뷰 참고 사항이다.
+`$ARGUMENTS`는 리뷰할 단일 커밋 또는 커밋 범위이고, 범위 뒤의 나머지는 리뷰 참고 사항이다.
 
-## 범위와 근거
-
-`../_shared/review/commit-range-scope.md`를 완전히 읽고 그에 따라 범위와 근거를 확인한다. 이 스킬은 다음을 더한다.
-
-- 구조적 영향을 판단하는 데 필요한 기존 코드·문서와 변경 단위가 닿는 경계까지 조사한다. 기존 구조는 비교 기준 tree에서 확인해 종료 tree의 구조와 비교한다.
-- 필수 자료에 접근할 수 없으면 검토 미완료와 접근 불가 범위를 보고한다.
-
-## 리뷰
-
-`../_shared/review/architecture-guidelines.md`를 완전히 읽고 그 기준을 적용한다.
+`../_shared/review/commit-range-scope.md`(범위와 근거)와 `../_shared/review/architecture-guidelines.md`(리뷰 기준)를 완전히 읽고 따른다. 기존 구조는 비교 기준 tree에서 확인해 종료 tree의 구조와 비교한다. 필수 자료에 접근할 수 없으면 검토 미완료와 접근 불가 범위를 보고한다.

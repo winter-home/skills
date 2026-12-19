@@ -8,12 +8,6 @@ allowed-tools: Read Grep Glob Bash(git status *) Bash(git diff *) Bash(git show 
 
 # ssreview — 커밋 범위·간결성 리뷰
 
-사용자가 제공한 인자(`$ARGUMENTS`)의 단일 커밋 또는 커밋 범위에 요청 범위를 벗어난 변경이나 불필요한 구현·테스트 확장이 있는지 리뷰한다. 범위 뒤의 나머지 인자는 리뷰 참고 사항이다.
+`$ARGUMENTS`는 리뷰할 단일 커밋 또는 커밋 범위이고, 범위 뒤의 나머지는 리뷰 참고 사항이다.
 
-## 범위와 근거
-
-`../_shared/review/commit-range-scope.md`를 완전히 읽고 그에 따라 범위와 근거를 확인한다.
-
-## 리뷰
-
-`../_shared/review/simplicity-guidelines.md`를 완전히 읽고 그 기준을 적용한다.
+`../_shared/review/commit-range-scope.md`(범위와 근거)와 `../_shared/review/simplicity-guidelines.md`(리뷰 기준)를 완전히 읽고 따른다.

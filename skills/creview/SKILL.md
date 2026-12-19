@@ -8,12 +8,6 @@ allowed-tools: Read Grep Glob Bash(git status *) Bash(git diff *) Bash(git show 
 
 # creview — 미커밋 코드 리뷰
 
-미커밋 변경을 일반적인 코드 리뷰 기준으로 리뷰한다. 사용자가 호출 시 제공한 리뷰 참고 사항(`$ARGUMENTS`)을 반영하되 전체 변경의 중대한 문제도 놓치지 않는다.
+`$ARGUMENTS`는 리뷰 참고 사항이다. 반영하되 전체 변경의 중대한 문제도 놓치지 않는다.
 
-## 범위와 근거
-
-`../_shared/review/uncommitted-scope.md`를 완전히 읽고 그에 따라 범위와 근거를 확인한다.
-
-## 리뷰
-
-`../_shared/review/code-review-guidelines.md`를 완전히 읽고 그 기준을 적용한다.
+`../_shared/review/uncommitted-scope.md`(범위와 근거)와 `../_shared/review/code-review-guidelines.md`(리뷰 기준)를 완전히 읽고 따른다.

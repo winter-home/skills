@@ -18,13 +18,13 @@ allowed-tools: Read Grep Glob Write Bash(git *) Bash(pwsh -NoProfile -File "${CL
 
 ## 준비
 
-1. 대상 Git 프로젝트 루트에서 상태를 확인한다. 대상은 요청으로 정하며 미커밋 변경이 없어도 실행한다. `git add -N`도 하지 않는다.
-2. 실행 디렉터리 `tmp/pjob/<yyyyMMdd-HHmmss>`는 `git check-ignore -q <실행 디렉터리>/`가 성공할 때만 만든다. 실패하면 실행 스크립트가 시작하지 않는다고 알리고, 사용자가 동의하면 `git rev-parse --path-format=absolute --git-path info/exclude`가 가리키는 파일 끝에 `/tmp/`를 한 줄로 추가한 뒤 다시 확인한다. 동의하지 않거나 다시 확인해도 실패하면 종료한다.
+1. 대상 Git 프로젝트 루트에서 상태를 확인한다. 대상은 요청으로 정하며 미커밋 변경이 없어도 실행한다.
+2. 실행 디렉터리 `tmp/pjob/<yyyyMMdd-HHmmss>`는 `../pwork/SKILL.md`의 「준비」 3과 같은 무시 확인을 거쳐 만든다.
 3. `../_shared/parallel/brief.md`와 `../pwork/SKILL.md`의 「원문 접근」에 따라 brief를 준비한다. 작업 요청을 항상 적고 검증 허락 범위를 포함한다. 플랜 작업 중이면 확인된 플랜 경로·현재 단계를 작업 맥락으로 적는다.
 
 ## 실행
 
-모든 에이전트에 같은 brief를 전달한다. 리뷰 스킬을 지정하지 않고 요청 자체를 수행하게 한다.
+모든 에이전트에 같은 brief를 전달한다.
 
 ```
 pwsh -NoProfile -File "<이 스킬 디렉터리>/../_shared/parallel/run-sessions.ps1" -Job -Spec <두 자리> -OutDir "<실행 디렉터리>" -BriefFile "<실행 디렉터리>/brief.md"
@@ -41,4 +41,4 @@ pwsh -NoProfile -File "<이 스킬 디렉터리>/../_shared/parallel/run-session
 - 메인 에이전트가 중복 결론을 묶고 실제 코드·문서·출처와 대조한다. 다수결로 판단하지 않는다.
 - 요청 충족 여부, 사실 근거, 가정·한계와 결과 간 모순을 확인한다. 결론별로 수용·일부 수용·기각·보류와 근거를 적고, 확인할 수 없는 주장은 보류한다.
 - 코드리뷰 지적·처방은 `../vreview/SKILL.md`의 절차로 검증한다. 나머지 분석·제안에 코드리뷰 전용 판정을 강제하지 않는다.
-- 최종 보고에 에이전트별 결과·실패, 검증 판단과 종합 결론, 미해결·미확인 사항, 실행 디렉터리를 포함한다. 권장안은 적용하지 않는다.
+- 최종 보고에 에이전트별 결과·실패, 검증 판단과 종합 결론, 미해결·미확인 사항, 실행 디렉터리를 포함한다.

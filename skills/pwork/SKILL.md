@@ -23,7 +23,6 @@ staged·unstaged tracked 변경을 새 세션 리뷰어들이 병렬로 한 번 
 - 그룹은 소문자이며 순서는 자유다. 생략한 그룹은 `00`이다. 중복 그룹·범위를 벗어난 숫자·합계 0은 실행 전에 오류로 종료한다.
 - 구성이 없으면 `c11s01`이다. 숫자만인 토큰이나 그룹 문자 뒤 숫자로 시작하는 잘못된 구성은 참고 사항으로 넘기지 않고 오류로 종료한다.
 - 나머지 인자는 리뷰 참고 사항이다.
-- 리뷰어는 모두 서로 다른 새 세션이다.
 - 실행 전에 해석한 구성을 짧게 알린다. 예: `코드 C1/L1 · 간결 C0/L1 · 설계 C1/L1`.
 
 ## 준비
@@ -38,11 +37,8 @@ staged·unstaged tracked 변경을 새 세션 리뷰어들이 병렬로 한 번 
 ### brief 원칙
 
 - 공통 작성 기준은 `../_shared/parallel/brief.md`를 따른다.
-- 미커밋 리뷰의 Git 대상을 brief에 적을 때는 `git diff HEAD --` 기준의 최종 tracked 변경 전체(staged·unstaged)를 명시한다.
 - 리뷰 참고 사항은 사용자가 제공한 경우에만 적는다. 구현 구조·설계 의도·정당화 설명은 넣지 않는다.
-- 리뷰어는 요구사항 원문을 직접 읽고 평가한다. 필수 원문을 확인할 수 없으면 평가를 완료하지 않고 접근 불가를 보고한다.
-- 이전 리뷰의 지적·판정·수정 이력과 해결 여부 확인 요청은 brief·리뷰어 프롬프트에 넣지 않는다. 기각·유예·이관 목록이나 특정 지적을 다시 하지 말라는 지시도 넣지 않는다. 요구사항은 리뷰 출처·판정 없이 쓰고 이전 리뷰 보고서·기록 파일도 전달하지 않는다.
-- 리뷰를 거쳐 정한 동작·범위는 `../_shared/parallel/brief.md`에 따라 brief의 「확정 사항」으로만 적는다.
+- 이전 리뷰의 지적·판정·수정 이력, 해결 여부 확인 요청, 기각·유예·이관 목록, 특정 지적을 다시 하지 말라는 지시, 이전 리뷰 보고서·기록 파일은 brief·리뷰어 프롬프트에 넣지 않는다. 요구사항은 리뷰 출처·판정 없이 쓰고, 리뷰를 거쳐 정한 동작·범위는 「확정 사항」으로만 적는다.
 
 ### 원문 접근
 
@@ -79,8 +75,8 @@ pwsh -NoProfile -File "<이 스킬 디렉터리>/../_shared/parallel/run-session
 
 ## 실행 환경과 대기
 
-- 선택한 리뷰어의 CLI와 인증, Git, PowerShell 7.2 이상이 필요하다. 스크립트는 이 패키지의 리뷰 스킬 파일을 직접 지정해 새 세션을 실행한다.
-- 선택 옵션: `-CodexModel`(기본 `gpt-6.2-sol`), `-ClaudeModel`(기본 `opus`), `-CodexEffort`(기본 `high`), `-ClaudeEffort`(기본 `high`), `-CodexSandbox`(기본 `read-only`), `-TimeoutMinutes`(기본 60).
+- 선택한 리뷰어의 CLI와 인증, Git, PowerShell 7.2 이상이 필요하다.
+- 선택 옵션: `-CodexModel`·`-ClaudeModel`·`-CodexEffort`·`-ClaudeEffort`·`-CodexSandbox`·`-TimeoutMinutes`. 기본값은 `../_shared/parallel/run-sessions.ps1`의 `param`을 본다.
 - Windows의 codex 샌드박스는 Microsoft Store판 pwsh를 실행하지 못한다. 스크립트는 Store판이 아닌 pwsh(PATH 또는 Codex 앱 번들)를 codex의 PATH 맨 앞에 둔다. 찾지 못하면 경고를 출력하며, codex 리뷰어는 셸 명령을 실행하지 못한다.
 - `danger-full-access`는 Claude Code auto 모드 분류기가 실행을 막을 수 있으므로 사용자가 요청할 때만 쓴다.
 - 리뷰어 하나가 수십 분 걸릴 수 있다. Claude Code에서는 백그라운드로 실행하고 완료 알림을 기다린다. 폴링하지 않는다. 백그라운드 완료 알림이 없는 에이전트는 타임아웃을 `-TimeoutMinutes`보다 길게 잡고 블로킹으로 실행한다.

@@ -68,11 +68,11 @@ claude plugin install wt@winter-home-skills
 
 지라 번호는 `/wt:lwork JIRA-1234 c11`, `/wt:implan JIRA-1234 plans/plan.md c11 3단계`처럼 첫 인자로 지정한다. 일반·복구 커밋 모두 같은 번호를 사용한다.
 
-구현을 마친 브랜치는 `/wt:mkpr`로 올린다. 커밋·diff·플랜·implan 기록·대화에서 확인한 사실로 PR 제목과 본문을 쓰고, 번역투 표현을 점검한 뒤 보여 준다. 플랜이나 대화에서 확인한 요청, 확인하지 않고 남긴 전제가 있으면 본문 끝에 리뷰 에이전트가 로컬 플랜 없이 판단할 수 있도록 요구사항, 제외 범위, 확정 사항을 접힌 블록으로 붙인다. 확인을 받으면 푸시하고 `gh pr create`로 PR을 만든다. `/wt:mkpr JIRA-1234 draft release/26.8 기준, plans/plan.md`처럼 지라 번호, 초안 여부, base 브랜치, 플랜을 줄 수 있다. 저장소에 PR 템플릿이 있으면 그 구성을 따른다. PR은 `origin` 저장소에 만든다. 미커밋 변경이 있거나 현재 브랜치가 base이면 멈추며, PR을 만들려면 GitHub CLI(`gh`)가 인증되어 있어야 한다.
+구현을 마친 브랜치는 `/wt:mkpr`로 올린다. 커밋·diff·플랜·implan 기록·대화에서 확인한 사실로 PR 제목과 본문을 쓰고, 필요하면 리뷰 에이전트용 작업 맥락을 접힌 블록으로 붙여 보여 준다. 확인을 받으면 푸시하고 `gh pr create`로 PR을 만든다. `/wt:mkpr JIRA-1234 draft release/26.8 기준, plans/plan.md`처럼 지라 번호, 초안 여부, base 브랜치, 플랜을 줄 수 있다. 저장소에 PR 템플릿이 있으면 그 구성을 따른다. PR은 `origin` 저장소에 만든다. 미커밋 변경이 있거나 현재 브랜치가 base이면 멈추며, PR을 만들려면 GitHub CLI(`gh`)가 인증되어 있어야 한다.
 
 `/wt:retro plans/plan.md`는 그 플랜의 implan·lwork·pwork 실행 기록에서 반복된 지적을 모아 재발 방지 후보를 보고하고, `tmp/retro/`가 git에서 무시되면 그 아래에 보고서를 저장한다. 인자를 생략하면 전체 기록을 본다. 후보는 적용하지 않는다.
 
-다른 PC로 작업을 옮길 때는 원래 PC에서 `/wt:handoff plans/plan.md`를 실행한다. 담을 목록과 비밀 검사 결과를 확인받은 뒤 `tmp/handoff/<시각>/`에 압축 파일을 만들며 업로드하지 않는다. 압축 파일을 다른 PC로 옮기고, 같은 원격을 fetch한 깨끗한 clone에서 `/wt:takeover <압축 파일> 남은 단계 진행해`를 실행하면, 적용할 커밋·패치·복원 파일을 보여 주고 확인받아 fast-forward·패치 적용·파일 복원을 한 뒤 `HANDOFF.md`와 플랜으로 이어 간다. 브랜치 불일치나 충돌이 있으면 브랜치를 바꾸지 않고 멈춰 시작점을 안내한다.
+다른 PC로 작업을 옮길 때는 원래 PC에서 `/wt:handoff plans/plan.md`를 실행한다. 담을 목록과 비밀 검사 결과를 확인받은 뒤 `tmp/handoff/<시각>/`에 압축 파일을 만들며 업로드하지 않는다. 압축 파일을 다른 PC로 옮기고, 같은 원격을 fetch한 깨끗한 clone에서 `/wt:takeover <압축 파일> 남은 단계 진행해`를 실행하면 적용 내용을 확인받아 복원한 뒤 `HANDOFF.md`와 플랜으로 이어 간다. 브랜치 불일치나 충돌이 있으면 브랜치를 바꾸지 않고 멈춰 시작점을 안내한다.
 
 ### Codex
 

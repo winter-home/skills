@@ -92,7 +92,6 @@ Windows에서는 저장소 루트의 `update-plugins.cmd`를 더블클릭하면 
 - 리뷰 스크립트는 Git과 PowerShell 7.2 이상을 사용한다. 선택한 리뷰어의 `codex`·`claude` CLI가 PATH에 있고 각각 인증되어 있어야 한다.
 - 리뷰 결과는 작업 대상 저장소의 `tmp/`에 쓴다. 현재 스크립트는 저장소 안의 결과 폴더가 Git ignore 대상일 것을 요구하므로 실행 전에 해당 저장소의 `tmp/` ignore 설정을 확인한다.
 - 리뷰어는 패키지의 `creview`·`sreview`·`areview`(커밋 범위는 `ccreview`·`ssreview`·`aareview`) 파일을 직접 읽는다. 대상 프로젝트에 같은 이름의 스킬을 복사할 필요가 없다.
-- 각 스킬의 stage·커밋·초기화·검증 권한은 해당 `SKILL.md`와 대상 프로젝트 규칙을 따른다.
 
 ## 로컬 검증과 배포
 
